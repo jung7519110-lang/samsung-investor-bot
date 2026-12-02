@@ -1,7 +1,7 @@
 """
-반도체·AI 뉴스 속보 텔레그램 알림
-- 뉴스: 06~22시 1시간마다 정리, 22~06시는 모아서 06시에 발송
-- 공시: 06~22시 15분마다 즉시 발송, 22~06시는 모아서 06시에 발송
+엔비디아·스페이스X 뉴스 속보 텔레그램 알림
+- 뉴스: 06~22시에는 찾는 즉시(15분마다) 발송, 22~06시는 모아서 06시에 발송
+- 공시(DART)는 국내 종목 알림 중단으로 꺼 둠 (DART_CORPS가 비어 있음)
 
 - 구글 뉴스 RSS에서 최근 기사를 모은 뒤 3중 필터로 거릅니다.
   1) 회사·주제 키워드 + 중요 사건 키워드가 함께 있어야 통과
@@ -33,11 +33,11 @@ LOOKBACK_MIN = int(os.getenv("LOOKBACK_MIN", "120"))   # 이 시간 안에 나�
 MAX_ITEMS = int(os.getenv("MAX_ITEMS", "15"))          # 한 번에 보낼 최대 기사 수
 
 # ---------- 필터 설정 (원하면 여기만 고치면 됩니다) ----------
-TOPICS_KO = ["삼성전자", "SK하이닉스", "하이닉스", "엔비디아", "TSMC", "마이크론", "HBM", "반도체", "AI칩", "AI 칩", "AI반도체", "AI 반도체"]
-EVENTS_KO = ["속보", "수주", "공급계약", "공급 계약", "실적", "어닝", "가이던스", "인수", "합병", "M&A", "투자", "증설",
+TOPICS_KO = ["엔비디아", "젠슨 황", "젠슨황", "스페이스X", "스페이스엑스", "스타링크", "스타십"]
+EVENTS_KO = ["속보", "발사", "폭발", "상장", "보호예수", "목표주가", "시가총액", "급등", "급락", "신고가", "중국", "수주", "공급계약", "공급 계약", "실적", "어닝", "가이던스", "인수", "합병", "M&A", "투자", "증설",
              "감산", "수출통제", "수출 통제", "규제", "관세", "제재", "파업", "화재", "리콜", "양산", "승인", "퀄테스트", "납품"]
-TOPICS_EN = ["Nvidia", "TSMC", "SK Hynix", "Hynix", "Samsung Electronics", "Micron", "HBM", "semiconductor", "chipmaker", "AI chip"]
-EVENTS_EN = ["breaking", "deal", "contract", "earnings", "results", "guidance", "forecast", "acquire", "acquisition", "merger",
+TOPICS_EN = ["Nvidia", "Jensen Huang", "SpaceX", "SPCX", "NVDA", "Starlink", "Starship"]
+EVENTS_EN = ["breaking", "launch", "explosion", "explodes", "FAA", "lockup", "price target", "market cap", "China", "Pentagon", "NASA", "surge", "plunge", "record", "deal", "contract", "earnings", "results", "guidance", "forecast", "acquire", "acquisition", "merger",
              "invest", "expansion", "export control", "curb", "ban", "tariff", "sanction", "strike", "fire", "recall",
              "mass production", "approval", "supply"]
 NOISE = ["칼럼", "사설", "기고", "포토", "[사진]", "영상", "인터뷰", "이벤트", "추천주", "리딩방", "무료", "운세", "오피니언",
@@ -47,13 +47,13 @@ SOURCES = ["연합뉴스", "연합인포맥스", "한국경제", "매일경제",
            "Reuters", "Bloomberg", "CNBC", "The Wall Street Journal", "WSJ", "Financial Times", "Nikkei Asia", "Barron's"]
 
 # 호재/악재 판단용 단어 (제목에 들어간 단어로 판단하는 간단한 방식)
-GOOD_KO = ["수주", "공급계약", "공급 계약", "계약 체결", "사상 최대", "역대 최대", "최대 실적", "흑자", "호실적", "어닝 서프라이즈",
+GOOD_KO = ["수주", "발사 성공", "공급계약", "공급 계약", "계약 체결", "사상 최대", "역대 최대", "최대 실적", "흑자", "호실적", "어닝 서프라이즈",
            "상회", "승인", "통과", "퀄테스트 통과", "증설", "양산", "급등", "상향", "반등", "신고가", "확대", "돌파", "수혜", "완화", "해제"]
-BAD_KO = ["감산", "적자", "하회", "쇼크", "부진", "규제", "제재", "수출통제", "수출 통제", "관세", "파업", "화재", "리콜", "급락",
+BAD_KO = ["감산", "폭발", "발사 실패", "연기", "적자", "하회", "쇼크", "부진", "규제", "제재", "수출통제", "수출 통제", "관세", "파업", "화재", "리콜", "급락",
           "하향", "소송", "지연", "실패", "차질", "중단", "탈락", "우려", "경고", "축소", "철회", "신저가", "손실"]
-GOOD_EN = ["beat", "beats", "record", "surge", "soar", "jump", "wins", "win ", "approval", "approved", "raises", "upgrade",
+GOOD_EN = ["beat", "success", "successful", "beats", "record", "surge", "soar", "jump", "wins", "win ", "approval", "approved", "raises", "upgrade",
            "rally", "expands", "boost", "strong demand", "eases", "lifts"]
-BAD_EN = ["export control", "miss", "misses", "plunge", "slump", "tumble", "cut", "ban", "curb", "sanction", "tariff", "strike", "fire", "recall",
+BAD_EN = ["export control", "explosion", "explodes", "failure", "fails", "scrub", "anomaly", "miss", "misses", "plunge", "slump", "tumble", "cut", "ban", "curb", "sanction", "tariff", "strike", "fire", "recall",
           "lawsuit", "delay", "downgrade", "warns", "weak", "loss", "probe", "halt", "falls", "drops"]
 GOOD_DART = ["공급계약", "수주", "자기주식취득", "현금ㆍ현물배당", "현금배당", "무상증자"]
 BAD_DART = ["유상증자", "소송", "횡령", "배임", "영업정지", "자기주식처분", "감자"]
@@ -72,15 +72,14 @@ def judge(title: str, good: list[str], bad: list[str]) -> str:
 
 
 # 관심 종목 공시 (DART 고유번호)
-DART_CORPS = {"00126380": "삼성전자", "00164779": "SK하이닉스"}
+DART_CORPS: dict[str, str] = {}   # 국내 종목 공시 알림 중단
 
 FEEDS = [
     # (검색어, 언어설정)
-    ("삼성전자 OR SK하이닉스 OR 하이닉스", "ko"),
-    ("엔비디아 OR TSMC OR 마이크론", "ko"),
-    ("반도체 OR HBM OR AI반도체 OR \"AI 칩\"", "ko"),
-    ("Nvidia OR TSMC OR \"SK Hynix\" OR Micron", "en"),
-    ("semiconductor OR chipmaker OR HBM OR \"AI chip\"", "en"),
+    ("엔비디아 OR 젠슨 황", "ko"),
+    ("스페이스X OR 스페이스엑스 OR 스타링크 OR 스타십", "ko"),
+    ("Nvidia OR NVDA OR \"Jensen Huang\"", "en"),
+    ("SpaceX OR SPCX OR Starlink OR Starship", "en"),
 ]
 
 
@@ -244,7 +243,7 @@ def is_quiet(now: datetime) -> bool:
 
 def build_message(news: list[dict], disclosures: list[dict], now: datetime, title: str | None = None) -> list[str]:
     """텔레그램 글자 수 제한(4096자)을 넘으면 여러 개로 나눠서 돌려줌"""
-    head = title or f"📰 <b>반도체·AI 속보</b> ({now:%m/%d %H:%M})"
+    head = title or f"🚨 <b>엔비디아·스페이스X 속보</b> ({now:%m/%d %H:%M})"
     body, tags = [], []
     if disclosures:
         body.append("\n<b>📢 공시</b>")
@@ -350,25 +349,23 @@ def main() -> int:
             for msg in build_message([], disclosures, now, title):
                 send_telegram(msg)
 
-    # 2) 뉴스: 일단 모아두고, 낮 시간에는 1시간에 한 번, 밤에는 보내지 않음
+    # 2) 뉴스: 낮에는 찾는 즉시 발송, 밤에는 모아뒀다가 아침에 발송
     seen["pending_news"] += [to_store(n) for n in news]
     hour_key = now.strftime("%Y%m%d%H")
     if is_quiet(now):
         print(f"조용한 시간: 뉴스 {len(news)}건 보관 (누적 {len(seen['pending_news'])}건)")
-    elif seen["last_news_hour"] == hour_key:
-        print(f"이번 시간대 이미 발송함: 뉴스 {len(news)}건 보관 (누적 {len(seen['pending_news'])}건)")
     else:
         pend = [from_store(x) for x in seen["pending_news"]]
         if pend:
             pend = sorted(pend, key=lambda x: x["time"] or now)[-MORNING_MAX:]
             if now.hour == QUIET_END:
-                title = f"🌙 <b>밤사이 반도체·AI 뉴스</b> ({QUIET_START}:00~{now:%H:%M})"
+                title = f"🌙 <b>밤사이 엔비디아·스페이스X 뉴스</b> ({QUIET_START}:00~{now:%H:%M})"
             else:
-                title = f"📰 <b>반도체·AI 뉴스</b> ({now:%m/%d %H}시 정리)"
+                title = f"🚨 <b>엔비디아·스페이스X 속보</b> ({now:%m/%d %H:%M})"
             for msg in build_message(pend, [], now, title):
                 send_telegram(msg)
         else:
-            print("이번 시간대 새 뉴스 없음")
+            print("새 속보 없음")
         seen["pending_news"] = []
         seen["last_news_hour"] = hour_key
 

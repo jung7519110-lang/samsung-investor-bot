@@ -1,4 +1,4 @@
-name: 반도체·AI 뉴스 속보 알림
+name: 엔비디아·스페이스X 뉴스 속보 알림
 
 on:
   schedule:
